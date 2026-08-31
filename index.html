@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tanager in the Browser</title>
+<style>
+  body { margin: 0; background: #0b0e14; color: #ccc; font: 14px/1.55 system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px; }
+  h1 { color: #eee; font-size: 26px; margin: 0 0 4px; }
+  .sub { color: #8aa; margin-bottom: 28px; }
+  a { color: #38bdf8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .card { display: block; background: #131824; border: 1px solid #263042; border-radius: 8px;
+    padding: 16px 18px; margin: 14px 0; color: inherit; }
+  .card:hover { border-color: #38bdf8; text-decoration: none; }
+  .card b { color: #eee; font-size: 16px; }
+  .card p { margin: 6px 0 0; color: #9ab; }
+  footer { margin-top: 36px; color: #667; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tanager in the Browser</h1>
+  <div class="sub">426-band Planet Tanager-1 hyperspectral scenes, streamed as Zarr chunks
+    and rendered entirely client-side — band explorer, click-for-spectrum, and a
+    WebGL 3D image cube. No server, no install.</div>
+
+  <a class="card" href="tanager-mining-gl.html">
+    <b>Singrauli coalfield, India — 2025-03-05</b>
+    <p>Open-pit coal mining region at ~30 m. Band presets for red edge, iron oxide,
+       clay 2200 nm and carbonate 2340 nm absorption features. Click for spectra,
+       draw a box for the image cube.</p>
+  </a>
+  <a class="card" href="tanager-leaflet-gl.html">
+    <b>High-latitude scene — EPSG:3413 — 2025-05-16</b>
+    <p>The same instrument on a polar-stereographic Leaflet CRS with NASA GIBS
+       basemaps — the pipeline is projection-agnostic.</p>
+  </a>
+  <a class="card" href="https://github.com/Originaljsx/tanager-hyperspectral-viewer">
+    <b>Source & the Zarr conversion pipeline</b>
+    <p>How the ortho_sr HDF5 granules become a dual-chunk-layout Zarr store that
+       serves both map tiles and instant per-pixel spectra.</p>
+  </a>
+
+  <footer>Imagery © 2025 Planet Labs PBC — Tanager Open Data Catalog, CC BY 4.0.
+    Code Apache 2.0. Submitted to the Tanager Open Data Competition.</footer>
+</main>
+</body>
+</html>
