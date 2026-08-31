@@ -31,9 +31,11 @@ instrument:
 
 There is no backend, no tile server, no build step. The page fetches Zarr v3
 chunks over plain HTTPS byte ranges from a static bucket and renders them
-through `zarr-gl/`, a small WebGL2 Leaflet layer written for this project.
-Hosting a 426-band hyperspectral scene costs exactly what static file hosting
-costs.
+through [`leaflet-zarr-gl`](https://github.com/Originaljsx/leaflet-zarr-gl)
+(vendored here as `zarr-gl/`), a standalone WebGL2 Leaflet layer: one shared
+canvas and GL context, per-tile textures, reprojection done per fragment in
+the shader. Hosting a 426-band hyperspectral scene costs exactly what static
+file hosting costs.
 
 ## Why the Zarr layout is the whole trick
 
@@ -94,7 +96,7 @@ pointed at any store with this layout.
 | --- | --- |
 | `tanager-mining-gl.html` | Singrauli viewer (EPSG:4326) — start here |
 | `tanager-leaflet-gl.html` | polar-stereographic viewer (EPSG:3413) |
-| `zarr-gl/` | WebGL2 Leaflet layer: chunk fetch, cache, per-fragment reprojection |
+| `zarr-gl/` | vendored [`leaflet-zarr-gl`](https://github.com/Originaljsx/leaflet-zarr-gl): chunk fetch, cache, per-fragment reprojection |
 | `cube-gl/` | WebGL2 volume renderer for the drawn-box image cube |
 | `zarr-maps/` | colormap builder (built bundle) |
 | `tools/` | reference conversion pipeline: HDF5 `ortho_sr` → dual-layout Zarr |
