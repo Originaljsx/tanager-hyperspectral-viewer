@@ -10,24 +10,24 @@ The published stores were produced in two stages by tooling (`tanager_ic`)
 that predates this repo; `make_gl_store.py` here is a clean reference
 implementation of the same output layout.
 
-## Stage 1 — ingest to a versioned cube
+## Stage 1: ingest to a versioned cube
 
 The granule was ingested into an [Icechunk](https://icechunk.io) repository
 (transactional Zarr): reflectance kept float32 with `NaN` fill, wavelengths
 and the good-band mask carried as coordinates, UTM grid preserved untouched.
 
-## Stage 2 — export shaped for the viewer (`make_gl_store.py`)
+## Stage 2: export shaped for the viewer (`make_gl_store.py`)
 
 The export answers the two access patterns a hyperspectral viewer has, with
 two copies of the cube whose chunk layouts are transposed:
 
-1. **Render pyramid** (`0/`, `1/`, `2/`): chunks `(1, 256, 256)` — one band
+1. **Render pyramid** (`0/`, `1/`, `2/`): chunks `(1, 256, 256)`: one band
    per chunk so a map tile is one small fetch (~190 KB). Overviews are 2× and
    4× NaN-aware means, so masked pixels never bleed into their neighbours.
    For the Singrauli store the pyramid was reprojected to EPSG:4326 at
    0.00027° (~the native 30 m GSD); for the EPSG:3413 store, to 32 m polar
    stereographic.
-2. **Spectra group** (`spectra/`): chunks `(426, 16, 16)` — every band of a
+2. **Spectra group** (`spectra/`): chunks `(426, 16, 16)`: every band of a
    16×16 pixel neighbourhood in one chunk, on the **native UTM grid, never
    resampled**. One click = one fetch = the exact values Planet delivered.
    The drawn-box 3D image cube reads this group too: a 96×96 box is a few
@@ -53,5 +53,5 @@ Dataset paths inside the HDF5 vary by delivery; list them with
 `python -c "import h5py,sys; h5py.File(sys.argv[1]).visit(print)" granule.h5`.
 Reprojection of the render pyramid (when the target CRS differs from the
 grid's UTM) is done before this script with standard tooling (`rioxarray`
-`reproject`, nearest for reflectance) — the spectra group must stay on the
+`reproject`, nearest for reflectance); the spectra group must stay on the
 native grid.
